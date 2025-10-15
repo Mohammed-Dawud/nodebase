@@ -1,13 +1,14 @@
-import { Button } from "@/components/ui/button";
-import prisma from "@/lib/db";
+import { caller } from "@/trpc/server";
+import { Client } from "./client";
 
-const Page= async()=>{
-  const user=await prisma.user.findMany();
+const Page = async () => {
+  const users = await caller.getUsers(); // ✅ now returns an array
+
   return (
     <div className="min-h-screen min-w-screen flex items-center justify-center">
-      {/* <Button variant="outline">Click me 2</Button> */}
-      {JSON.stringify(user)}
+      <Client users={users} />
     </div>
   );
-}
+};
+
 export default Page;
