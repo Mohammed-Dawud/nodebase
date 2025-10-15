@@ -1,10 +1,14 @@
-const Page =()=>{
-  const something=true;
+import { caller } from "@/trpc/server";
+import { Client } from "./client";
 
-  return(
-  <div>
-    Hello World
+const Page = async () => {
+  const users = await caller.getUsers(); // ✅ now returns an array
+
+  return (
+    <div className="min-h-screen min-w-screen flex items-center justify-center">
+      <Client users={users} />
     </div>
-    );   
+  );
 };
+
 export default Page;
